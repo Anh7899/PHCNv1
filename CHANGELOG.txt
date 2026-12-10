@@ -1,0 +1,139 @@
+PHCN Hô hấp v4.2.4
+- Removed the default educational/clinical-use disclaimer from Word exports.
+
+PHCN HÔ HẤP — CHANGELOG v3.0
+Ngày cập nhật: 09/12/2026
+
+1. CAT
+- Dựng lại phiếu 8 câu dạng bảng: mô tả mức 0, sáu nút tròn 0–5, mô tả mức 5, điểm từng câu và tổng điểm.
+- Khôi phục mô tả từng cặp đầu mút tiếng Việt theo phiếu CAT chính thức.
+- Phân biệt dải mô tả mức ảnh hưởng ở Phụ lục 2 và ngưỡng CAT dùng phân nhóm GOLD ABE 2026.
+
+2. mMRC
+- Chuyển thành bảng 5 mức, mỗi mức là một nút chọn duy nhất.
+- Hoàn thiện mô tả từng mức 0–4 và ngưỡng mMRC ≥2.
+
+3. VAS
+- Thanh trượt lớn, không có vạch chia trung gian, mô phỏng đường 100 mm.
+- Hiển thị đồng thời mm và cm; ghi rõ khác biệt giữa VAS và NRS.
+
+4. NEWS2 / GCS / Borg
+- Sửa cách tính SpO2 Scale 2 theo khí phòng hay đang thở oxy.
+- Giữ xác nhận chỉ định Scale 2.
+- Bổ sung hướng dẫn NT trong GCS; hoàn thiện nhãn mô tả Borg RPE.
+
+5. 6MWT
+- Mở rộng ghi nhận trước, trong và sau test; có SpO2/mạch theo phút, số lần nghỉ, thời gian nghỉ, lý do dừng, oxy, Borg và biến chứng.
+- Thêm kiểm tra an toàn theo Hướng dẫn COPD Bộ Y tế 2026.
+- Tự tính 6MWD dự đoán theo tuổi, giới, chiều cao, cân nặng nếu đủ dữ liệu.
+- So sánh với lần đo trước và kiểm tra chéo số vòng/quãng đường.
+
+6. MRC sức cơ / FIM
+- MRC Sum Score: đủ 6 nhóm cơ hai bên, tổng /60.
+- Sửa tổng điểm nhận thức FIM từ đủ 5 mục (13–17).
+
+7. COPD GOLD ABE 2026
+- Thêm phiếu phân nhóm A/B/E dựa trên CAT/mMRC và tiền sử đợt cấp trung bình/nặng trong 12 tháng.
+
+8. Giao diện / xuất Word
+- Tăng khả năng đọc, vùng bấm và bố cục responsive cho máy tính/điện thoại.
+- Bổ sung giới tính, chiều cao, cân nặng trong hồ sơ để tính 6MWD dự đoán.
+- Giữ lưu cục bộ và xuất Word riêng lẻ hoặc tổng hợp.
+
+
+PHCN HÔ HẤP — CHANGELOG v3.1
+Ngày cập nhật: 09/12/2026
+
+1. VAS đau
+- Thiết kế lại theo infographic tham khảo: dải màu xanh lá – vàng – cam – đỏ, số 0–10, khuôn mặt và mô tả tiếng Việt.
+- Bổ sung đường đo liên tục 100 mm không có vạch chia ở giữa; thanh kéo ghi nhận vị trí và hiển thị đồng thời cm/mm.
+- Ghi chú rõ dải hình minh họa không thay thế nguyên tắc đo VAS; chọn một số bằng lời là NRS.
+
+2. Borg CR10
+- Thiết kế lại thành bảng 12 mức theo poster tiếng Việt được cung cấp.
+- Có cột điểm, mô tả gắng sức, biểu tượng khuôn mặt và màu phân cấp.
+- Hai mục khó thở và mỏi chân được chọn độc lập; giữ thời điểm đánh giá.
+- Bố cục responsive cho máy tính và điện thoại; giữ màu xanh nước biển cho toàn bộ hệ thống.
+
+
+PHCN HÔ HẤP — CHANGELOG v4.0 HTML / CLOUDFLARE
+Ngày cập nhật: 09/12/2026
+
+1. Chuyển toàn bộ bản chạy từ PHP sang HTML5 + CSS3 + JavaScript thuần.
+2. index.php được thay bằng index.html; loại bỏ yêu cầu PHP 8 / XAMPP / Apache.
+3. Chuyển xuất Word .docx sang tạo trực tiếp trong trình duyệt bằng JavaScript và Blob; không cần endpoint PHP.
+4. Giữ nguyên 17 phiếu, tính điểm, cảnh báo, trạng thái, localStorage và thiết kế VAS / Borg CR10 ở bản v3.1.
+5. Sẵn sàng triển khai Cloudflare Pages Direct Upload; không cần build command.
+6. Dữ liệu vẫn lưu cục bộ theo trình duyệt, không tự đồng bộ giữa nhiều thiết bị.
+
+
+PHCN HÔ HẤP — CHANGELOG v4.1
+Ngày cập nhật: 09/12/2026
+
+1. Sửa lỗi kỹ thuật
+- FIM: tổng nhận thức chỉ cộng q13–q17, đủ 5 mục /35; tổng 18 mục /126.
+- 6MWT: chỉ tạo SpO₂ và mạch phút 1–6, không còn phút 7.
+- VAS / Borg RPE: đồng bộ output bằng querySelector; hỗ trợ input, change, pointerdown và click để ghi nhận cả khi chạm đúng giá trị mặc định.
+- Borg CR10: cập nhật tức thì dòng “Đã chọn: X/10”.
+- CAT / mMRC / MRC: cập nhật class, điểm hàng và tổng điểm tại chỗ, không render lại toàn bộ phiếu nên giữ focus và vị trí cuộn.
+
+2. Chuẩn hóa thang đo và diễn giải
+- Borg CR10: một nguồn mô tả chuẩn dùng chung cho UI và Word; bỏ mô tả kiểu gym và biểu tượng kính râm.
+- Borg RPE 6–20: chỉ giữ neo chữ tại 6, 7, 9, 11, 13, 15, 17, 19, 20; các mức khác hiển thị là mức trung gian.
+- VAS: đường 100 mm không chia vạch; mặc định ẩn thumb; infographic 0–10 chuyển thành mục đóng/mở; Word ghi mm và cm.
+- GCS: bổ sung lý do NT; NT luôn được đánh dấu nguy cơ, kèm cảnh báo nếu thành phần đánh giá được thấp hơn tối đa.
+- ACT: ẩn câu hỏi nếu không có/chưa xác định hen; phân tầng 25 / 20–24 / 16–19 / ≤15.
+- BMI: bổ sung phân loại Châu Á–TBD, cảnh báo BMI COPD <21 và sụt cân ≥5% / ≥10%.
+- GOLD ABE: tự lấy CAT/mMRC; nhóm E cho phép lưu khi có ≥1 đợt cấp trung bình/nặng dù chưa có điểm triệu chứng; nhóm A tạm tính khi chỉ có một thang thấp.
+- MRC, MIP/MEP/PCF, kỹ thuật dụng cụ hít và giãn nở lồng ngực: bổ sung ngưỡng/cảnh báo theo yêu cầu và hướng dẫn theo loại dụng cụ.
+
+3. 6MWT
+- Công thức dự đoán được kiểm tra dữ liệu hồ sơ hợp lệ; cập nhật ngay khi thay đổi tuổi/giới/chiều cao/cân nặng.
+- Hành lang 10–200 m, bước 0,5 m; cảnh báo hành lang <30 m.
+- Kiểm tra chéo SpO₂ thấp nhất; vòng hoàn chỉnh và đoạn cuối; parse huyết áp dạng 120/80; cảnh báo mạch >120 và HA >180/100 trước test.
+
+4. UI/UX, sao lưu và xuất dữ liệu
+- Chuẩn hóa cỡ chữ nhỏ lên tối thiểu 12 px; .hint 14 px; thay font-weight bất thường bằng 400/500/600/700/800.
+- Đếm số phiếu động trên sidebar.
+- Word: bổ sung w:cs="Arial"; định dạng ngày DD/MM/YYYY HH:mm; tên file có mã hồ sơ và ngày.
+- Thêm xuất sao lưu JSON / nhập hồ sơ JSON có kiểm tra định dạng.
+- Thêm CSS in A4; ẩn sidebar và nút thao tác khi in.
+- README sửa thứ tự bước và cập nhật hướng dẫn sao lưu / nhập hồ sơ.
+
+5. Kiểm thử
+- FIM: 18 mục × 7 = 126/126; vận động 91/91; nhận thức 35/35.
+- 6MWT: SpO₂/mạch phút 1–6; nam 65 tuổi, cao 165 cm: 665,8 m.
+- NEWS2 Scale 2: SpO₂ 94% khí phòng = 0 điểm; có oxy = 1 điểm SpO₂ + 2 điểm oxy.
+- GOLD ABE: 1 đợt cấp trung bình, CAT 5, mMRC 1 = nhóm E.
+
+
+PHCN HÔ HẤP — CHANGELOG v4.2
+Ngày cập nhật: 10/12/2026
+
+1. Barthel Index
+- Bổ sung phiếu độc lập 10 hoạt động sinh hoạt hằng ngày, tổng điểm /100.
+- Mỗi hoạt động có mô tả tiêu chí và các nút chọn điểm riêng; mỗi hàng chỉ chọn một mức.
+- Tự cập nhật số mục đã chọn, tổng điểm và phân mức tự chăm sóc theo WS/T 431—2023: ≤40 phụ thuộc nặng; 41–60 phụ thuộc trung bình; 61–99 phụ thuộc nhẹ; 100 không phụ thuộc.
+- Bổ sung chi tiết 10 mục trong Word từng phiếu và Word tổng hợp.
+
+2. 6MWT – phương pháp tính 6MWD
+- Bổ sung khu vực riêng để chọn một trong ba phương pháp: QĐ 2131/QĐ-BYT 2026; Enright & Sherrill 1998; nhập thủ công từ phương trình khác.
+- Enright & Sherrill tự tính theo giới tính, tuổi, chiều cao và cân nặng; chỉ hiển thị kết quả khi tuổi nằm trong phạm vi nghiên cứu 40–80 tuổi và dữ liệu nhân trắc hợp lệ.
+- Phương pháp thủ công yêu cầu nhập quãng đường dự đoán và ghi nguồn phương trình; không tự tạo công thức không có nguồn.
+- Tự cập nhật 6MWD dự đoán, phần trăm quãng đường thực tế so với dự đoán và ghi rõ phương pháp trong Word.
+- Hồ sơ 6MWT cũ chưa có lựa chọn phương pháp được mặc định về QĐ 2131/QĐ-BYT 2026.
+
+3. Xuất Word và giao diện
+- Bỏ dòng “Tham khảo:” khỏi Word theo yêu cầu; đường dẫn nguồn vẫn hiển thị trong giao diện web.
+- Tăng vùng bấm và bố cục responsive cho 10 mục Barthel.
+- Cập nhật số phiếu từ 17 lên 18; giữ nguyên cấu hình Cloudflare Pages HTML tĩnh.
+
+BẢN SỬA NHỎ – XUẤT WORD (v4.2.1)
+- Các nguồn tham khảo khác tiếp tục được giữ trong file Word.
+- Nguồn tham khảo trên giao diện web không bị thay đổi.
+
+
+PHCN Hô hấp v4.2.2
+- Ẩn đúng 3 ghi chú nguồn đã yêu cầu khỏi khu vực nguồn tham khảo trên giao diện phiếu ở trang chính.
+- Các nguồn tham khảo khác vẫn hiển thị trên giao diện; 3 nguồn bị ẩn khỏi trang chính và tiếp tục bị loại khỏi Word.
+- Không xóa nội dung hướng dẫn lâm sàng (hint), không thay đổi thang đo, điểm số, dữ liệu lưu hoặc chức năng xuất Word.

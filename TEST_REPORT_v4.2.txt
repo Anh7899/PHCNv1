@@ -1,0 +1,40 @@
+PHCN HÔ HẤP — TEST REPORT v4.2
+Ngày kiểm thử: 10/12/2026
+
+1. KIỂM TRA CẤU TRÚC / CÚ PHÁP
+- Danh mục định nghĩa: 18 phiếu; có Barthel. PASS.
+- index.html tham chiếu app.js và style.css; số phiếu trên giao diện cập nhật 18. PASS.
+- Node.js --check app.js: PASS.
+- CSS parser (tinycss2): 0 lỗi cú pháp. PASS.
+- Không có tệp PHP; cấu trúc HTML tĩnh phù hợp Cloudflare Pages. PASS.
+
+2. BARTHEL INDEX
+- Số mục: 10. PASS.
+- Điểm tối đa từng mục: 10 + 5 + 5 + 10 + 10 + 10 + 10 + 15 + 15 + 10 = 100. PASS.
+- Điểm tối thiểu: 0; điểm tối đa: 100. PASS.
+- Các mức diễn giải được mã hóa theo WS/T 431—2023: ≤40 phụ thuộc nặng; 41–60 phụ thuộc trung bình; 61–99 phụ thuộc nhẹ; 100 không phụ thuộc. PASS.
+- Giao diện có lựa chọn điểm riêng từng mục; cập nhật số mục hoàn thành và tổng điểm. Kiểm tra mã / logic: PASS.
+- Word export có hàng riêng cho đủ 10 mục. Kiểm tra cấu trúc xuất: PASS.
+
+3. 6MWT – PHƯƠNG PHÁP DỰ ĐOÁN
+- Có ba lựa chọn riêng: QĐ 2131/QĐ-BYT 2026; Enright & Sherrill 1998; nhập thủ công kèm nguồn. PASS.
+- Enright & Sherrill giới hạn tuổi 40–80, yêu cầu giới tính, chiều cao và cân nặng hợp lệ. PASS.
+- Test dữ liệu nam 65 tuổi, cao 165 cm, nặng 70 kg:
+  + QĐ 2131/QĐ-BYT 2026: 665,8 m. PASS.
+  + Enright & Sherrill 1998: 490,5 m. PASS.
+- Phương pháp thủ công yêu cầu cả giá trị dự đoán và nguồn phương trình. PASS.
+- Kết quả hiển thị tỷ lệ quãng đường thực tế / dự đoán; phương pháp và công thức được đưa vào Word. Kiểm tra mã: PASS.
+- Hồ sơ 6MWT cũ chưa có predMethod được mặc định về QĐ 2131/QĐ-BYT 2026. PASS.
+
+4. WORD / LƯU DỮ LIỆU
+- Dòng “Tham khảo:” được loại khỏi Word export theo yêu cầu; nguồn tham khảo vẫn có trong giao diện web. PASS.
+- Không thay đổi localStorage key hiện có; giữ tương thích cấu trúc hồ sơ v4.1. PASS.
+- JSON backup/import vẫn nhận dạng phiếu qua danh sách ID mới; bản ghi Barthel được thêm khi sử dụng. Kiểm tra cấu trúc mã: PASS.
+
+5. GIỚI HẠN KIỂM THỬ
+- Đã kiểm tra cú pháp, cấu trúc, số lượng mục, tổng điểm Barthel và kết quả công thức 6MWD bằng Node.js.
+- Chưa hoàn thành kiểm thử thao tác end-to-end trực quan trên Chrome/Edge máy tính và điện thoại; cần kiểm tra sau khi deploy Cloudflare Pages.
+- Barthel sử dụng cấu trúc và phân mức từ WS/T 431—2023 (tiêu chuẩn Trung Quốc). Cần xác nhận cơ sở muốn dùng phiên bản Barthel nào trước khi áp dụng chính thức tại Việt Nam.
+- Enright & Sherrill 1998 được xây dựng từ người khỏe mạnh 40–80 tuổi; không ngoại suy ngoài phạm vi nghiên cứu. Công thức tham chiếu không thay thế phương trình phù hợp quần thể Việt Nam nếu có.
+- Các công thức dự đoán 6MWD cần được bác sĩ/đơn vị PHCN phê duyệt và diễn giải theo quần thể, điều kiện test, chiều dài hành lang và quy trình chuẩn hóa.
+- Đây là công cụ hỗ trợ học tập và ghi nhận; không thay thế đánh giá trực tiếp, quy trình cơ sở hoặc chỉ định chuyên môn.
